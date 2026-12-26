@@ -33,34 +33,75 @@
             <p class="gift-message">
                 I hope this little gift will make you happy &#x1FAF6;
             </p>
-            <button type="button" class="next-btn" id="nextBtn">
-                Touchez pour continuer &rarr;
-            </button>
+            <span class="next-btn">Clique pour continuer &rarr;</span>
+        </div>
+    </section>
+
+    <section class="menu-screen" id="menuScreen" aria-label="Choisir une surprise">
+        <div class="menu-inner">
+            <p class="menu-kicker">Pour toi, Maya</p>
+            <h2 class="menu-title">Choisis une surprise</h2>
+
+            <div class="love-cards">
+                <button type="button" class="love-card card-1" data-target="letter">
+                    <span class="card-tag">01</span>
+                    <img class="card-icon" src="assets/img/lettre.png" alt="" aria-hidden="true">
+                    <span class="card-name">Lettre</span>
+                    <span class="card-sub">Des mots pour toi</span>
+                </button>
+
+                <button type="button" class="love-card card-2" data-target="flowers">
+                    <span class="card-tag">02</span>
+                    <img class="card-icon" src="assets/img/fleur.png" alt="" aria-hidden="true">
+                    <span class="card-name">Fleurs</span>
+                    <span class="card-sub">Un bouquet rien que pour toi</span>
+                </button>
+
+                <button type="button" class="love-card card-3" data-target="cake">
+                    <span class="card-tag">03</span>
+                    <img class="card-icon" src="assets/img/gateau.png" alt="" aria-hidden="true">
+                    <span class="card-name">Gâteau</span>
+                    <span class="card-sub">Fais un vœu</span>
+                </button>
+            </div>
         </div>
     </section>
 
     <script>
         const envelopeScreen = document.getElementById('envelopeScreen');
-const loveBackdrop = document.getElementById('loveBackdrop');
-const giftScreen = document.getElementById('giftScreen');
+        const loveBackdrop = document.getElementById('loveBackdrop');
+        const giftScreen = document.getElementById('giftScreen');
+        const menuScreen = document.getElementById('menuScreen');
+        const loveCards = document.querySelectorAll('.love-card');
 
-envelopeScreen.addEventListener('click', () => {
-    envelopeScreen.classList.add('hidden');
-    loveBackdrop.classList.add('hidden');
-    document.body.classList.add('gift-active');
+        envelopeScreen.addEventListener('click', () => {
+            envelopeScreen.classList.add('hidden');
+            loveBackdrop.classList.add('hidden');
+            document.body.classList.add('gift-active');
 
-    setTimeout(() => {
-        envelopeScreen.style.display = 'none';
-        loveBackdrop.style.display = 'none';
-        giftScreen.classList.add('visible');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 550);
-});
+            setTimeout(() => {
+                envelopeScreen.style.display = 'none';
+                loveBackdrop.style.display = 'none';
+                giftScreen.classList.add('visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 550);
+        });
 
-giftScreen.addEventListener('click', () => {
-    // Ici on enchaînera avec le prochain écran
-    console.log('Suite');
-});
+        giftScreen.addEventListener('click', () => {
+            giftScreen.style.opacity = '0';
+            setTimeout(() => {
+                giftScreen.style.display = 'none';
+                menuScreen.classList.add('visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 550);
+        });
+
+        loveCards.forEach((card) => {
+            card.addEventListener('click', () => {
+                const target = card.dataset.target;
+                console.log('Ouvrir section :', target);
+            });
+        });
     </script>
 </body>
 </html>

@@ -28,7 +28,6 @@ body.gift-active {
     background: #1B1312;
 }
 
-/* Décor d'ambiance amour sur l'écran enveloppe */
 .love-backdrop {
     position: fixed;
     inset: 0;
@@ -55,7 +54,6 @@ body.gift-active {
 .p4 { bottom: 18%; right: 20%; animation-delay: -6s; }
 .p5 { top: 55%; left: 8%; animation-delay: -3s; font-size: 0.85rem; }
 
-/* Écran enveloppe */
 .envelope-screen {
     position: relative;
     z-index: 1;
@@ -109,7 +107,11 @@ body.gift-active {
     pointer-events: none;
 }
 
-/* Écran cadeau avec photo de fond */
+.envelope-screen:focus-visible {
+    outline: 1px solid #9E5A5A;
+    outline-offset: 4px;
+}
+
 .gift-screen {
     position: fixed;
     inset: 0;
@@ -117,6 +119,8 @@ body.gift-active {
     display: none;
     align-items: flex-end;
     justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
     padding: max(1.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
     background:
         linear-gradient(
@@ -128,8 +132,6 @@ body.gift-active {
         url("../img/bg_us_1.jpg") center 25% / cover no-repeat;
     opacity: 0;
     transition: opacity 0.9s ease;
-    cursor: pointer;
-    touch-action: manipulation;
 }
 
 .gift-screen.visible {
@@ -144,12 +146,6 @@ body.gift-active {
     text-align: center;
     color: #FFF9F6;
     padding: 0 0.5rem 0.5rem;
-    background: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
 }
 
 .date-badge {
@@ -194,10 +190,7 @@ h1 {
 }
 
 .next-btn {
-    appearance: none;
-    -webkit-appearance: none;
-    background: none;
-    border: none;
+    display: inline-block;
     padding: 0.5rem 0.75rem;
     font-family: 'Poppins', sans-serif;
     font-size: 0.82rem;
@@ -205,32 +198,234 @@ h1 {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: rgba(255, 249, 246, 0.85);
-    cursor: pointer;
-    touch-action: manipulation;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-    transition: opacity 0.25s ease, transform 0.25s ease;
     animation: pulse 2.2s ease-in-out infinite;
 }
 
-.next-btn:active {
-    transform: translateX(4px);
-    opacity: 1;
+.menu-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: max(1.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    background:
+        linear-gradient(
+            180deg,
+            rgba(250, 244, 240, 0.58) 0%,
+            rgba(244, 232, 226, 0.72) 100%
+        ),
+        url("../img/bg2.jpeg") center / cover no-repeat;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.8s ease;
 }
 
-.next-btn:focus-visible,
-.envelope-screen:focus-visible {
-    outline: 1px solid rgba(255, 249, 246, 0.7);
+.menu-screen.visible {
+    display: flex;
+    opacity: 1;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.menu-inner {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.menu-kicker {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    color: #9E5A5A;
+    margin-bottom: 0.15rem;
+}
+
+.menu-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #2C2420;
+    margin-bottom: 1.75rem;
+}
+
+.love-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.love-card {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 1.45rem 1.25rem;
+    background-color: #FFFBF8;
+    border: 1px solid #E8D8CF;
+    outline: 1px solid rgba(158, 90, 90, 0.14);
+    outline-offset: -7px;
+    border-radius: 6px;
+    box-shadow: 0 10px 26px rgba(44, 36, 32, 0.12);
+    color: #2C2420;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-1 { transform: rotate(-1.2deg); }
+.card-2 { transform: rotate(1deg); }
+.card-3 { transform: rotate(-0.8deg); }
+
+.love-card:active {
+    transform: scale(0.97) rotate(0deg);
+    box-shadow: 0 5px 14px rgba(44, 36, 32, 0.16);
+}
+
+.love-card:focus-visible {
+    outline: 1px solid #9E5A5A;
     outline-offset: 4px;
 }
 
-@media (hover: hover) {
-    .envelope-screen:hover .envelope-frame {
-        transform: translateY(-6px) scale(1.02);
-    }
+.card-tag {
+    position: absolute;
+    top: 0.85rem;
+    left: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: #B28C80;
+}
 
-    .next-btn:hover {
-        background: rgba(255, 245, 242, 0.24);
-        transform: translateY(-2px);
+.card-icon {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin-bottom: 0.4rem;
+    mix-blend-mode: multiply;
+}
+
+.card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #2C2420;
+}
+
+.card-sub {
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: #7A675F;
+}
+
+.flowers-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+    background:
+        radial-gradient(ellipse at center, rgba(111, 23, 45, 0.25), transparent 65%),
+        #10070a;
+    color: #F4E9DC;
+    overflow-y: auto;
+}
+
+.flowers-screen.visible {
+    display: flex;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.flowers-eyebrow {
+    display: block;
+    color: #C9A36B;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    margin-bottom: 0.5rem;
+}
+
+.flowers-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 7.5vw, 3.4rem);
+    line-height: 1.1;
+}
+
+.flowers-heading h2 span {
+    color: #BD5269;
+    font-style: italic;
+}
+
+.flowers-heading p {
+    margin: 0.75rem auto 0;
+    max-width: 540px;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: #B9A5A4;
+}
+
+#bouquet-canvas {
+    width: 100%;
+    max-width: 900px;
+    height: clamp(340px, 56dvh, 560px);
+    position: relative;
+    margin-top: 0.75rem;
+    background: #140D11;
+    border-radius: 12px;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse closest-side, #000 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, #000 65%, transparent 100%);
+}
+
+#bouquet-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.flowers-caption {
+    color: #C9A36B;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.3rem;
+    margin-top: -0.35rem;
+}
+
+.back-menu-btn {
+    margin-top: 0.75rem;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    color: #D9C7C3;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.back-menu-btn:active {
+    opacity: 0.7;
+}
+
+@media (min-width: 600px) {
+    .card-icon {
+        width: 84px;
+        height: 84px;
     }
 }
 
