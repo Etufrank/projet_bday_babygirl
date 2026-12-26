@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Maya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="envelope-screen" id="envelopeScreen">
+        <img src="assets/img/Envellope_depart.jpeg" alt="Enveloppe pour Maya">
+        <span class="envelope-hint">Clique pour ouvrir</span>
+    </div>
+
+    <header class="hero-intro" id="heroIntro">
+        <span class="date-badge">01/01/2008 &mdash; 01/01/2027</span>
+        <h1>Joyeux anniversaire<br><span>Fy Bako Maya</span></h1>
+        <p>
+            Une petite page rien que pour toi, pour célébrer tes 19 ans et te souhaiter tout le bonheur du monde pour les années à venir :
+            des instants de joie, d'amour et de réussite dans tout ce que tu entreprends. J'espère que tu resteras toujours entourée de ceux que tu aimes et que tu continueras de briller dans tout ce que tu fais,
+            avec ce sourire qui illumine ma vie et cette gentillesse qui font de toi une personne exceptionnelle.
+            J'aimerais t'offrir le plus beau des cadeaux, fa tamin'ity taona ity mbola tsy nanambola tsara ah, de ny saiko no asaiko manao asa ho an'ny foko, manao an'izao zavatra izao ho anao.
+            Je me rappelle même d'un moment où tu étais tellement fière d'être toi et où tu souriais de tout ton cœur, quand, dans ce monde parfois triste, tu voulais être ce rayon de soleil. Je sais que cette lumière est encore en toi, juste un peu enfouie.
+        </p>
+    </header>
+
+    <script>
+        const envelopeScreen = document.getElementById('envelopeScreen');
+        const heroIntro = document.getElementById('heroIntro');
+
+        envelopeScreen.addEventListener('click', () => {
+            envelopeScreen.classList.add('hidden');
+            setTimeout(() => {
+                envelopeScreen.style.display = 'none';
+                heroIntro.classList.add('visible');
+            }, 600);
+        });
+    </script>
+</body>
+</html>
