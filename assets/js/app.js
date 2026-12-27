@@ -1,11 +1,14 @@
 import { initFlowers } from './flower.js';
+import { initLetter } from './letter.js';
 
 const envelopeScreen = document.getElementById('envelopeScreen');
 const loveBackdrop = document.getElementById('loveBackdrop');
 const giftScreen = document.getElementById('giftScreen');
 const menuScreen = document.getElementById('menuScreen');
 const flowersScreen = document.getElementById('flowersScreen');
+const letterScreen = document.getElementById('letterScreen');
 const backFromFlowers = document.getElementById('backFromFlowers');
+const backFromLetter = document.getElementById('backFromLetter');
 const loveCards = document.querySelectorAll('.love-card');
 
 let bouquetInitialized = false;
@@ -64,7 +67,14 @@ loveCards.forEach((card) => {
                 }
             }, 450);
         } else if (target === 'letter') {
-            console.log('Section Lettre à brancher');
+            menuScreen.style.opacity = '0';
+            setTimeout(() => {
+                menuScreen.style.display = 'none';
+                letterScreen.style.display = 'block';
+                letterScreen.classList.add('visible');
+                initLetter();
+                letterScreen.scrollTo({ top: 0, behavior: 'auto' });
+            }, 450);
         } else if (target === 'cake') {
             console.log('Section Gâteau à brancher');
         }
@@ -73,4 +83,8 @@ loveCards.forEach((card) => {
 
 backFromFlowers.addEventListener('click', () => {
     openMenu(flowersScreen);
+});
+
+backFromLetter.addEventListener('click', () => {
+    openMenu(letterScreen);
 });
