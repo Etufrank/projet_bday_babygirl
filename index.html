@@ -9,6 +9,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 <body>
     <div class="love-backdrop" id="loveBackdrop" aria-hidden="true">
@@ -67,41 +76,22 @@
         </div>
     </section>
 
-    <script>
-        const envelopeScreen = document.getElementById('envelopeScreen');
-        const loveBackdrop = document.getElementById('loveBackdrop');
-        const giftScreen = document.getElementById('giftScreen');
-        const menuScreen = document.getElementById('menuScreen');
-        const loveCards = document.querySelectorAll('.love-card');
+    <section class="flowers-screen" id="flowersScreen" aria-label="Bouquet de fleurs pour Maya">
+        <div class="flowers-heading">
+            <span class="flowers-eyebrow">Just for you</span>
+            <h2>To my <span>beautiful Maya.</span></h2>
+            <p>Cette fleur ne se fanera jamais, et mon amour pour toi est pareil : il reste vivant, fidèle et intact quoi qu'il arrive.</p>
+        </div>
 
-        envelopeScreen.addEventListener('click', () => {
-            envelopeScreen.classList.add('hidden');
-            loveBackdrop.classList.add('hidden');
-            document.body.classList.add('gift-active');
+        <div id="bouquet-canvas"></div>
 
-            setTimeout(() => {
-                envelopeScreen.style.display = 'none';
-                loveBackdrop.style.display = 'none';
-                giftScreen.classList.add('visible');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 550);
-        });
+        <div class="flowers-caption">For Maya</div>
 
-        giftScreen.addEventListener('click', () => {
-            giftScreen.style.opacity = '0';
-            setTimeout(() => {
-                giftScreen.style.display = 'none';
-                menuScreen.classList.add('visible');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 550);
-        });
+        <button type="button" class="back-menu-btn" id="backFromFlowers">
+            &larr; Retour aux surprises
+        </button>
+    </section>
 
-        loveCards.forEach((card) => {
-            card.addEventListener('click', () => {
-                const target = card.dataset.target;
-                console.log('Ouvrir section :', target);
-            });
-        });
-    </script>
+    <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
