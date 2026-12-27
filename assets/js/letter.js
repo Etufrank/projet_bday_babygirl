@@ -7,10 +7,10 @@ const LETTER_PARAGRAPHS = [
 ];
 
 const LETTER_PHOTOS = [
-    { src: "assets/img/pics_w_letter_1.jpg", caption: "Toi & moi", rot: "-2.5deg" },
-    { src: "assets/img/pics_w_letter_2.jpg", caption: "Mon sourire préféré", rot: "2deg" },
-    { src: "assets/img/pics_w_letter_3.jpg", caption: "Toujours nous", rot: "-1.8deg" },
-    { src: "assets/img/pics_w_letter_4.jpg", caption: "À jamais", rot: "2.4deg" }
+    { src: "assets/img/pics_w_letter_1.jpg", caption: "I saw in you my other half", rot: "-2.5deg" },
+    { src: "assets/img/pics_w_letter_2.jpg", caption: "My favorite smile", rot: "2deg" },
+    { src: "assets/img/pics_w_letter_3.jpg", caption: "Just 2 kids trying to love each other", rot: "-1.8deg" },
+    { src: "assets/img/pics_w_letter_4.jpg", caption: "I want you until the end of time", rot: "2.4deg" }
 ];
 
 const LETTER_SIGNATURE = "Avec tout mon amour, Frank";
