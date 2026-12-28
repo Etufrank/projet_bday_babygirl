@@ -18,7 +18,9 @@ export function initCake({ container, isActive, onBlowChange }) {
     scene.fog = new THREE.FogExp2(0x1c080d, 0.032);
 
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0, 2.75, 7.2);
+    const baseTarget = new THREE.Vector3(0, 0.95, 0);
+    const baseCamPos = new THREE.Vector3(0, 2.75, 7.2);
+    camera.position.copy(baseCamPos);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
@@ -30,6 +32,8 @@ export function initCake({ container, isActive, onBlowChange }) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.6;
@@ -37,12 +41,15 @@ export function initCake({ container, isActive, onBlowChange }) {
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
     controls.enablePan = false;
-    controls.target.set(0, 0.95, 0);
-    controls.minDistance = 4.4;
-    controls.maxDistance = 10.5;
-    controls.maxPolarAngle = Math.PI * 0.52;
-    renderer.domElement.style.touchAction = 'pan-y';
+    controls.enableZoom = true;
+    controls.zoomSpeed = 0.9;
+    controls.target.copy(baseTarget);
+    controls.minDistance = 2.6;
+    controls.maxDistance = 11.5;
+    controls.maxPolarAngle = Math.PI * 0.56;
+    renderer.domElement.style.touchAction = 'none';
 
     scene.add(new THREE.HemisphereLight(0xffdbe3, 0x2a0d10, 0.55));
     const keyLight = new THREE.SpotLight(0xffe6d2, 85);
@@ -146,7 +153,7 @@ export function initCake({ container, isActive, onBlowChange }) {
     const pen = label.getContext('2d');
     const message = new THREE.CanvasTexture(label);
     message.colorSpace = THREE.SRGBColorSpace;
-    message.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    message.anisotropy = maxAnisotropy;
     function writeMessage() {
         pen.fillStyle = '#f7eadc';
         pen.fillRect(0, 0, 1024, 115);
@@ -196,7 +203,6 @@ export function initCake({ container, isActive, onBlowChange }) {
     flame(0.085, 0xff8a2a, 0.04, 0);
     flame(0.042, 0xfff4c2, 0.0, 0.055);
 
-    // 4 photos flottantes en cadres polaroïd autour du gâteau
     const loader = new THREE.TextureLoader();
     const photoConfigs = [
         { src: 'assets/img/elle_1.jpg', x: -2.65, y: 1.45, z: 0.65, yaw: 0.42, tilt: 0.08, phase: 0.0 },
@@ -216,9 +222,18 @@ export function initCake({ container, isActive, onBlowChange }) {
         card.castShadow = true;
         group.add(card);
 
-        const tex = loader.load(cfg.src);
+        const tex = loader.load(cfg.src, (loaded) => {
+            loaded.colorSpace = THREE.SRGBColorSpace;
+            loaded.generateMipmaps = true;
+            loaded.minFilter = THREE.LinearMipmapLinearFilter;
+            loaded.magFilter = THREE.LinearFilter;
+            loaded.anisotropy = maxAnisotropy;
+            loaded.needsUpdate = true;
+        });
         tex.colorSpace = THREE.SRGBColorSpace;
-        const photoMat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+        tex.anisotropy = maxAnisotropy;
+
+        const photoMat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false });
         const front = new THREE.Mesh(photoGeo, photoMat);
         front.position.set(0, 0.08, 0.026);
         group.add(front);
@@ -301,10 +316,27 @@ export function initCake({ container, isActive, onBlowChange }) {
     }
 
     let down = null;
-    renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+    let lastTap = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' && e.isPrimary) down = [e.clientX, e.clientY];
+        else if (e.pointerType !== 'touch') down = [e.clientX, e.clientY];
+    });
     renderer.domElement.addEventListener('pointerup', (e) => {
-        if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) setLit(false);
+        if (!down) return;
+        const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
         down = null;
+        if (moved < 8) {
+            const now = Date.now();
+            if (now - lastTap < 320) {
+                camera.position.copy(baseCamPos);
+                controls.target.copy(baseTarget);
+                controls.update();
+                lastTap = 0;
+                return;
+            }
+            lastTap = now;
+            setLit(false);
+        }
     });
 
     function animate() {
@@ -375,6 +407,11 @@ export function initCake({ container, isActive, onBlowChange }) {
 
     return {
         blow: () => setLit(false),
-        relight: () => setLit(true)
+        relight: () => setLit(true),
+        resetView: () => {
+            camera.position.copy(baseCamPos);
+            controls.target.copy(baseTarget);
+            controls.update();
+        }
     };
 }
