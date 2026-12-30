@@ -1,16 +1,18 @@
 const LETTER_PARAGRAPHS = [
     "Joyeux anniversaire, mon amour. Avant tout, je rends grâce à Dieu pour ta vie, pour ta lumière, et pour le cadeau immense que tu es pour moi. Je prie pour qu'Il garde ton cœur en paix, qu'Il bénisse chacun de tes pas et qu'Il continue de guider notre histoire.",
     "J'ai relu tout ce que j'avais écrit dans mon long message pour toi, et même si les mots y étaient parfois maladroits ou décousus, la vérité reste la même : je te demande pardon pour mes impulsions, pour ma brutalité dans certains échanges, et pour t'avoir parfois fait sentir que tu n'étais pas assez écoutée ou prise pour acquise.",
-    "Tu es d'une rareté que je ne sais même pas mesurer. Ta sagesse, ta foi, ta douceur, ton sourire et tout ce que tu es font de toi la personne que je veux honorer chaque jour — pas seulement dans les mots, mais dans mes actes.",
+    "Tu es d'une rareté que je ne sais même pas mesurer. Ta sagesse, ta foi, ta douceur, ton sourire et tout ce que tu es font de toi la personne que je veux honorer chaque jour, pas seulement dans les mots, mais dans mes actes.",
     "Je veux guérir de mes défauts, tuer mon ego, apprendre à communiquer vraiment avec toi et te redonner cette paix et ces papillons que tu mérites. Quoi qu'on ait traversé cette année, je ne veux pas abandonner nous deux : je choisis de réparer, de grandir à ton rythme et de rester à tes côtés.",
-    "En ce jour qui t'appartient, je te souhaite une année douce, lumineuse, remplie de joie, de projets qu'on réalisera ensemble et de la présence de Dieu. Je veux aussi que ce soit ton dernier anniversaire avec des complications et des restrictions comme ce qu'on endure actuellement. Merci d'être toi, Maya."
+    "Je tiens vraiment à toi, Maya, et je ne veux pas que tu oublies à quel point je t'aime. C'est le dernier anniversaire qu'on passera avec des complications et des restrictions comme ce qu'on endure actuellement. Rester avec moi, je te le garantis, sera l'une des meilleures décisions de ta vie, parce que je n'abandonnerai jamais nous deux, et parce que je crois profondément que Dieu voudrait ça aussi.",
+    "Sache aussi que je t'attendrai toujours, quoi qu'il arrive, et que tu pourras toujours compter sur moi dans tout, sans exception. Que ce nouveau chapitre de ta vie soit gardé par cette parole : L'amour est patient, il est plein de bonté, il n'excuse tout, il croit tout, il espère tout, il supporte tout (1 Corinthiens 13:4 à 7).",
+    "Ce petit mot est aussi suivi d'un vrai cadeau physique pour toi. Je ne sais pas encore si tu l'as déjà entre les mains en lisant cette lettre ou si tu le recevras un peu plus tard dans la semaine, mais sache qu'il vient du cœur. Je t'aime énormément. Passe une très belle journée, toute douce, loin du stress et de la fatigue. Merci d'être toi, mon amour."
 ];
 
 const LETTER_PHOTOS = [
-    { src: "assets/img/pics_w_letter_1.jpg", caption: "I saw in you my other half", rot: "-2.5deg" },
-    { src: "assets/img/pics_w_letter_2.jpg", caption: "My favorite smile", rot: "2deg" },
-    { src: "assets/img/pics_w_letter_3.jpg", caption: "Just 2 kids trying to love each other", rot: "-1.8deg" },
-    { src: "assets/img/pics_w_letter_4.jpg", caption: "I want you until the end of time", rot: "2.4deg" }
+    { src: "assets/img/pics_w_letter_1.jpg", caption: "Toi et moi", rot: "-2.5deg" },
+    { src: "assets/img/pics_w_letter_2.jpg", caption: "Mon sourire préféré", rot: "2deg" },
+    { src: "assets/img/pics_w_letter_3.jpg", caption: "Toujours nous", rot: "-1.8deg" },
+    { src: "assets/img/pics_w_letter_4.jpg", caption: "À jamais", rot: "2.4deg" }
 ];
 
 const LETTER_SIGNATURE = "Avec tout mon amour, Frank";
